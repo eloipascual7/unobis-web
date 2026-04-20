@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unobis</title>
+  <meta name="description" content="Creamos webs profesionales para tu negocio. Ves el boceto gratis antes de pagar. Ginebra y Barcelona.">
+  <meta property="og:title" content="Unobis — Tu web lista en 48h">
+  <meta property="og:description" content="Creamos webs profesionales para tu negocio. Ves el boceto gratis antes de pagar.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/logo-with-text.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/png" sizes="256x256" href="assets/favicon.png?v=4">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Film Grain Overlay -->
+  <svg class="grain-overlay" xmlns="http://www.w3.org/2000/svg">
+    <filter id="grainFilter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="4" stitchTiles="stitch"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#grainFilter)"/>
+  </svg>
+
+  <!-- Loader -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <span class="loader-text">UNOBIS</span>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="nav-pill">
+      <a href="#hero" class="nav-logo">
+        <img src="assets/logo.png" alt="Unobis" class="nav-logo-img">
+        <span class="nav-logo-text">UNOBIS</span>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#servicios" class="nav-link" data-i18n="nav.services">Servicios</a>
+        <a href="#features" class="nav-link" data-i18n="nav.features">Incluido</a>
+        <a href="#nosotros" class="nav-link" data-i18n="nav.about">Nosotros</a>
+      </div>
+
+      <div class="nav-right">
+        <div class="lang-toggle" id="langToggle">
+          <button class="lang-btn active" data-lang="es">ES</button>
+          <button class="lang-btn" data-lang="fr">FR</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <a href="#contacto" class="nav-cta" data-i18n="nav.cta">Ver mi boceto</a>
+
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-inner">
+      <a href="#servicios" class="mobile-link" data-i18n="nav.services">Servicios</a>
+      <a href="#features" class="mobile-link" data-i18n="nav.features">Incluido</a>
+      <a href="#nosotros" class="mobile-link" data-i18n="nav.about">Nosotros</a>
+      <a href="#contacto" class="mobile-link mobile-link-cta" data-i18n="nav.cta">Ver mi boceto</a>
+    </div>
+  </div>
+
+  <!-- HERO (scroll-driven cinematic sequence) -->
+  <section class="hero" id="hero">
+    <div class="hero-sticky">
+      <canvas id="heroCanvas" class="hero-canvas"></canvas>
+      <div class="hero-overlay" id="heroOverlay">
+        <div class="container">
+          <div class="hero-content">
+            <div class="eyebrow" data-i18n="hero.eyebrow">Diseño web profesional</div>
+            <h1 class="hero-title" data-i18n="hero.title">Tu negocio merece una web que lo represente de verdad.</h1>
+            <p class="hero-sub" data-i18n="hero.subtitle">Creamos tu primera web gratis — la ves antes de pagar nada. Si te gusta, la lanzamos en 48 horas.</p>
+            <div class="hero-ctas">
+              <a href="#contacto" class="btn-primary">
+                <span data-i18n="hero.cta1">Ver mi boceto gratuito</span>
+                <span class="btn-icon-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+              </a>
+              <a href="#servicios" class="btn-ghost">
+                <span data-i18n="hero.cta2">Cómo funciona</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vignette: blends canvas edges into page background at all times -->
+      <div class="hero-vignette" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="section" id="problema">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title reveal" data-i18n="problem.title">Tienes un negocio que funciona. Pero online, no existes.</h2>
+        <p class="section-sub reveal" data-i18n="problem.subtitle">Cada dia, cientos de personas en tu ciudad buscan en Google lo que tu ofreces. Y no te encuentran. No porque tu negocio no sea bueno — sino porque no tienes web.</p>
+      </div>
+      <div class="problem-cards">
+        <div class="problem-card reveal">
+          <div class="problem-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          </div>
+          <p class="problem-stat" data-i18n="problem.stat1">El 76% de los clientes busca online antes de visitar un local</p>
+        </div>
+        <div class="problem-card reveal">
+          <div class="problem-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+          </div>
+          <p class="problem-stat" data-i18n="problem.stat2">Sin web, Google ni te muestra. Con web, apareces.</p>
+        </div>
+        <div class="problem-card reveal">
+          <div class="problem-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <p class="problem-stat" data-i18n="problem.stat3">Una web no es un gasto. Es el comercial que trabaja 24h.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section section-alt" id="servicios">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title reveal" data-i18n="how.title">Asi de simple</h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-line"></div>
+        <div class="timeline-step reveal">
+          <div class="step-number">1</div>
+          <h3 class="step-title" data-i18n="how.step1.title">Nos lo cuentas</h3>
+          <p class="step-desc" data-i18n="how.step1.desc">Dos lineas. Nombre del negocio, ciudad, que vendes.</p>
+        </div>
+        <div class="timeline-step reveal">
+          <div class="step-number">2</div>
+          <h3 class="step-title" data-i18n="how.step2.title">Preparamos el boceto</h3>
+          <p class="step-desc" data-i18n="how.step2.desc">En 24h, un primer diseno real con tus fotos.</p>
+        </div>
+        <div class="timeline-step reveal">
+          <div class="step-number">3</div>
+          <h3 class="step-title" data-i18n="how.step3.title">Lo ves. Sin compromiso.</h3>
+          <p class="step-desc" data-i18n="how.step3.desc">Si te gusta, seguimos. Si no, no pagas nada.</p>
+        </div>
+        <div class="timeline-step reveal">
+          <div class="step-number">4</div>
+          <h3 class="step-title" data-i18n="how.step4.title">Lanzamos en 48h</h3>
+          <p class="step-desc" data-i18n="how.step4.desc">Tu web en vivo, con dominio incluido.</p>
+        </div>
+      </div>
+      <p class="timeline-note reveal" data-i18n="how.note"><em>La mayoria de nuestros clientes ven el boceto y dicen que si el mismo dia.</em></p>
+    </div>
+  </section>
+
+  <!-- FEATURES (Bento Grid with rich content) -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title reveal" data-i18n="features.title">Todo lo que necesitas, sin complicaciones</h2>
+        <p class="section-sub reveal" data-i18n="features.subtitle">Cada web que creamos incluye todo esto de serie. Sin letra peque\u00f1a.</p>
+      </div>
+      <div class="bento-grid">
+        <!-- Large card: Mobile-first -->
+        <div class="bento-card bento-hero-card">
+          <div class="bento-card-inner bento-hero-inner">
+            <div class="bento-hero-text">
+              <div class="bento-icon-row">
+                <div class="feature-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+                </div>
+                <span class="bento-badge" data-i18n="features.f1.badge">Prioritario</span>
+              </div>
+              <h3 data-i18n="features.f1.title">Mobile-first</h3>
+              <p data-i18n="features.f1.desc">El 80% de tus clientes te buscar\u00e1n desde el m\u00f3vil. Tu web se adapta perfectamente a cualquier pantalla, desde un iPhone hasta un monitor de escritorio.</p>
+            </div>
+            <div class="bento-visual-phone">
+              <div class="phone-mock">
+                <div class="phone-statusbar"></div>
+                <div class="phone-content">
+                  <div class="phone-line w90"></div>
+                  <div class="phone-line w70"></div>
+                  <div class="phone-block"></div>
+                  <div class="phone-line w80"></div>
+                  <div class="phone-line w50"></div>
+                </div>
+              </div>
+              <div class="phone-mock phone-mock-sm">
+                <div class="phone-statusbar"></div>
+                <div class="phone-content">
+                  <div class="phone-line w80"></div>
+                  <div class="phone-block-sm"></div>
+                  <div class="phone-line w60"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SEO -->
+        <div class="bento-card">
+          <div class="bento-card-inner">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            </div>
+            <h3 data-i18n="features.f2.title">SEO b\u00e1sico</h3>
+            <p data-i18n="features.f2.desc">Configuramos tu web para que Google te encuentre. Meta tags, velocidad, estructura limpia.</p>
+            <div class="bento-meter">
+              <div class="meter-bar"><div class="meter-fill meter-fill-anim"></div></div>
+              <span class="meter-label">Google Score: 96</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fast -->
+        <div class="bento-card">
+          <div class="bento-card-inner">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <h3 data-i18n="features.f3.title">Carga r\u00e1pida</h3>
+            <p data-i18n="features.f3.desc">Menos de 2 segundos. Tus clientes no esperan, tu web tampoco.</p>
+            <div class="bento-speedometer">
+              <span class="speed-value">1.2<span class="speed-unit">s</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Your photos -->
+        <div class="bento-card">
+          <div class="bento-card-inner">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            </div>
+            <h3 data-i18n="features.f4.title">Tus fotos reales</h3>
+            <p data-i18n="features.f4.desc">Nada de im\u00e1genes gen\u00e9ricas de banco. Usamos las fotos reales de tu negocio para que la web sea tuya de verdad.</p>
+          </div>
+        </div>
+
+        <!-- Domain + SSL combined wide card -->
+        <div class="bento-card bento-wide">
+          <div class="bento-card-inner bento-split">
+            <div class="bento-split-left">
+              <div class="feature-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </div>
+              <h3 data-i18n="features.f5.title">Dominio incluido</h3>
+              <p data-i18n="features.f5.desc">tunegocio.com, tutienda.es \u2014 el nombre que mejor represente tu marca.</p>
+            </div>
+            <div class="bento-split-right">
+              <div class="bento-domain-demo">
+                <div class="domain-bar">
+                  <div class="domain-lock">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#00c8ff" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  </div>
+                  <span class="domain-url">unobis.com</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Analytics -->
+        <div class="bento-card">
+          <div class="bento-card-inner">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+            </div>
+            <h3 data-i18n="features.f7.title">Google Analytics</h3>
+            <p data-i18n="features.f7.desc">Sabe cu\u00e1nta gente te visita, de d\u00f3nde vienen y qu\u00e9 buscan.</p>
+            <div class="bento-chart">
+              <div class="chart-bar" style="height:35%"></div>
+              <div class="chart-bar" style="height:55%"></div>
+              <div class="chart-bar" style="height:42%"></div>
+              <div class="chart-bar" style="height:78%"></div>
+              <div class="chart-bar" style="height:65%"></div>
+              <div class="chart-bar" style="height:90%"></div>
+              <div class="chart-bar" style="height:72%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Maintenance -->
+        <div class="bento-card">
+          <div class="bento-card-inner">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <h3 data-i18n="features.f8.title">Mantenimiento incluido</h3>
+            <p data-i18n="features.f8.desc">Actualizaciones, soporte t\u00e9cnico y cambios menores. No te quedas solo despu\u00e9s del lanzamiento.</p>
+          </div>
+        </div>
+
+        <!-- Multilingual -->
+        <div class="bento-card bento-lang-card">
+          <div class="bento-card-inner">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+            </div>
+            <h3 data-i18n="features.f9.title">Soporte multiidioma</h3>
+            <p data-i18n="features.f9.desc">Atendemos en español, francés e inglés. Tu web puede estar en los tres idiomas si lo necesitas.</p>
+            <div class="bento-lang-pills">
+              <span class="lang-pill lang-active">ES</span>
+              <span class="lang-pill">FR</span>
+              <span class="lang-pill">EN</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 48h delivery -->
+        <div class="bento-card">
+          <div class="bento-card-inner">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <h3 data-i18n="features.f10.title">Lista en 48 horas</h3>
+            <p data-i18n="features.f10.desc">Desde que das el OK al boceto, tu web está en vivo en menos de 48 horas. Sin esperas.</p>
+            <div class="bento-countdown">
+              <span class="countdown-num">48</span>
+              <span class="countdown-unit" data-i18n="features.f10.unit">horas</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section section-alt" id="presupuesto">
+    <div class="container">
+      <div class="pricing-layout">
+        <div class="pricing-content reveal">
+          <h2 class="section-title" data-i18n="pricing.title">\u00bfCu\u00e1nto cuesta?</h2>
+          <p class="pricing-text" data-i18n="pricing.text1">Depende del proyecto. No creemos en tarifas gen\u00e9ricas.</p>
+          <p class="pricing-text" data-i18n="pricing.text2">Cada negocio es diferente \u2014 su web tambi\u00e9n deber\u00eda serlo. Cu\u00e9ntanos qu\u00e9 necesitas y te enviamos un presupuesto claro en menos de 24 horas. Sin rodeos.</p>
+          <a href="#contacto" class="btn-primary">
+            <span data-i18n="pricing.cta">Pedir presupuesto gratuito</span>
+            <span class="btn-icon-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </a>
+        </div>
+        <div class="pricing-visual reveal">
+          <div class="pricing-card-premium">
+            <div class="pricing-card-glow"></div>
+            <div class="pricing-card-content">
+              <div class="pricing-card-header">
+                <span class="pricing-label" data-i18n="pricing.label">Tu presupuesto</span>
+                <div class="pricing-custom-value" data-i18n="pricing.custom">A medida</div>
+              </div>
+              <div class="pricing-card-features">
+                <div class="pricing-check-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00c8ff" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                  <span data-i18n="pricing.inc1">Dise\u00f1o personalizado</span>
+                </div>
+                <div class="pricing-check-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00c8ff" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                  <span data-i18n="pricing.inc2">Dominio + SSL</span>
+                </div>
+                <div class="pricing-check-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00c8ff" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                  <span data-i18n="pricing.inc3">SEO + Analytics</span>
+                </div>
+                <div class="pricing-check-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00c8ff" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                  <span data-i18n="pricing.inc4">Mantenimiento mensual</span>
+                </div>
+                <div class="pricing-check-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00c8ff" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                  <span data-i18n="pricing.inc5">Soporte multiidioma</span>
+                </div>
+              </div>
+              <div class="pricing-card-footer">
+                <span class="pricing-note" data-i18n="pricing.note">Sin sorpresas. Sin letra peque\u00f1a.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section section-alt" id="nosotros">
+    <div class="container">
+      <div class="about-layout">
+        <div class="about-visual reveal">
+          <div class="about-avatar">
+            <div class="avatar-glow"></div>
+            <div class="avatar-ring"></div>
+            <div class="avatar-inner">
+              <span class="initial-e">E</span>
+              <span class="initial-plus">+</span>
+              <span class="initial-m">M</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-content reveal">
+          <h2 class="section-title" data-i18n="about.title">Somos Eloi y Mauro</h2>
+          <p class="about-text" data-i18n="about.text1">Dos personas que creen que un buen negocio local merece una web tan buena como la de las grandes marcas.</p>
+          <p class="about-text" data-i18n="about.text2">Sin agencias intermediarias. Sin presupuestos inflados. Solo trabajo bien hecho, comunicacion directa y webs que realmente funcionan.</p>
+          <div class="about-locations">
+            <span class="location-tag" data-i18n="about.loc1">Suiza</span>
+            <span class="location-tag" data-i18n="about.loc2">España</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contacto">
+    <div class="container">
+      <div class="contact-layout">
+        <div class="contact-header reveal">
+          <h2 class="section-title" data-i18n="contact.title">Quieres ver como quedaria tu web?</h2>
+          <p class="section-sub" data-i18n="contact.subtitle">Cuentanos el nombre de tu negocio y en que ciudad estas. Te mandamos un boceto real en 24 horas. Sin compromiso.</p>
+        </div>
+        <form class="contact-form reveal" id="contactForm" action="#" method="POST">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="business" data-i18n="contact.label1">Nombre del negocio</label>
+              <input type="text" id="business" name="business" required autocomplete="organization">
+            </div>
+            <div class="form-group">
+              <label for="city" data-i18n="contact.label2">Ciudad</label>
+              <input type="text" id="city" name="city" required autocomplete="address-level2">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name" data-i18n="contact.label3">Tu nombre</label>
+              <input type="text" id="name" name="name" required autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label for="contact-info" data-i18n="contact.label4">Email o telefono</label>
+              <input type="text" id="contact-info" name="contact" required>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary btn-submit">
+            <span data-i18n="contact.submit">Quiero ver mi boceto</span>
+            <span class="btn-icon-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </button>
+        </form>
+        <div class="contact-alt reveal">
+          <p class="contact-or" data-i18n="contact.or">O escríbenos directamente a</p>
+          <a class="contact-email-link" id="contactEmail" href="mailto:info@unobis.es">info@unobis.es</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Thank You Overlay -->
+  <div class="thank-you" id="thankYou">
+    <div class="thank-you-inner">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#00c8ff" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg>
+      <h3 data-i18n="thanks.title">Mensaje enviado</h3>
+      <p data-i18n="thanks.text">Te contestamos en menos de 24 horas.</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bar">
+        <a href="#hero" class="footer-brand">
+          <img src="assets/logo.png" alt="Unobis" class="footer-brand-img">
+          <span class="footer-brand-name">UNOBIS</span>
+        </a>
+        <p class="footer-locations" data-i18n="footer.locations">Ginebra &middot; Barcelona &middot; y alrededores</p>
+        <span class="footer-copy">&copy; 2026 Unobis</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
